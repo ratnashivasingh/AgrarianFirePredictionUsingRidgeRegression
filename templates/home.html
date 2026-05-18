@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FWI AI Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background-glow glow1"></div>
+<div class="background-glow glow2"></div>
+
+<div class="main-container">
+
+    <div class="left-panel">
+
+        <h1>
+            🔥 Forest Fire AI
+        </h1>
+
+        <p>
+            Advanced Fire Weather Index Prediction System
+        </p>
+
+        <div class="stats-card">
+
+            <h3>Model</h3>
+            <span>Ridge Regression</span>
+
+        </div>
+
+        <div class="stats-card">
+
+            <h3>Pipeline</h3>
+            <span>Scaler + Regression + Flask</span>
+
+        </div>
+
+        <div class="stats-card">
+
+            <h3>Status</h3>
+            <span class="online">
+                ● ONLINE
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="right-panel">
+
+        <form action="/prediction"
+              method="POST">
+
+            <div class="input-grid">
+
+                <input type="text"
+                       name="Temperature"
+                       placeholder="Temperature">
+
+                <input type="text"
+                       name="RH"
+                       placeholder="RH">
+
+                <input type="text"
+                       name="Ws"
+                       placeholder="Wind Speed">
+
+                <input type="text"
+                       name="Rain"
+                       placeholder="Rain">
+
+                <input type="text"
+                       name="FFMC"
+                       placeholder="FFMC">
+
+                <input type="text"
+                       name="DMC"
+                       placeholder="DMC">
+
+                <input type="text"
+                       name="DC"
+                       placeholder="DC">
+
+                <input type="text"
+                       name="ISI"
+                       placeholder="ISI">
+
+                <input type="text"
+                       name="BUI"
+                       placeholder="BUI">
+
+            </div>
+
+            <button type="submit">
+                Predict Fire Index
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="prediction-card">
+
+            <h2>Prediction Result</h2>
+
+            <div class="prediction-value">
+
+                {{ result }}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
